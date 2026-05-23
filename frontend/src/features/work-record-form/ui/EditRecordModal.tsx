@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
-import { updateRecord, WorkRecord } from '@/entities/work-record/model/recordsSlice';
+import { updateRecord, type WorkRecord } from '@/entities/work-record/model/recordsSlice';
 import { fetchWorkTypes } from '@/entities/work-type/model/workTypesSlice';
 
 interface EditRecordModalProps {

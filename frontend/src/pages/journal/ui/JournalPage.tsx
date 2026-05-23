@@ -1,16 +1,30 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { fetchRecords } from '@/entities/work-record/model/recordsSlice';
+import { type WorkRecord } from '@/entities/work-record/model/recordsSlice';
 import { WorkRecordForm } from '@/features/work-record-form/ui/WorkRecordForm';
 import { WorkRecordTable } from '@/entities/work-record/ui/WorkRecordTable';
+import { EditRecordModal } from '@/features/work-record-form/ui/EditRecordModal';
 
 export const JournalPage: React.FC = () => {
   const dispatch = useAppDispatch();
   const { items: records, loading } = useAppSelector((state) => state.records);
+  const [editingRecord, setEditingRecord] = useState<WorkRecord | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     dispatch(fetchRecords());
   }, [dispatch]);
+
+  const handleEdit = (record: WorkRecord) => {
+    setEditingRecord(record);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setEditingRecord(null);
+  };
 
   if (loading) {
     return (
@@ -30,9 +44,15 @@ export const JournalPage: React.FC = () => {
         </div>
         
         <div className="lg:col-span-2">
-          <WorkRecordTable records={records} />
+          <WorkRecordTable records={records} onEdit={handleEdit} />
         </div>
       </div>
+
+      <EditRecordModal
+        record={editingRecord}
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+      />
     </div>
   );
 };

@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { useAppDispatch } from '@/app/store/hooks';
-import { deleteRecord, type WorkRecord } from '../model/recordsSlice.ts';
+import { deleteRecord, type WorkRecord } from '../model/recordsSlice';
 
 interface WorkRecordTableProps {
   records: WorkRecord[];
+  onEdit: (record: WorkRecord) => void;  // Добавляем пропс
 }
 
-export const WorkRecordTable: React.FC<WorkRecordTableProps> = ({ records }) => {
+export const WorkRecordTable: React.FC<WorkRecordTableProps> = ({ records, onEdit }) => {
   const dispatch = useAppDispatch();
   const [filterDate, setFilterDate] = useState('');
 
@@ -70,12 +71,20 @@ export const WorkRecordTable: React.FC<WorkRecordTableProps> = ({ records }) => 
                   </td>
                   <td className="p-3">{record.executor_name}</td>
                   <td className="p-3">
-                    <button
-                      onClick={() => handleDelete(record.id)}
-                      className="text-red-600 hover:text-red-800"
-                    >
-                      Удалить
-                    </button>
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => onEdit(record)}
+                        className="text-blue-600 hover:text-blue-800"
+                      >
+                        Редактировать
+                      </button>
+                      <button
+                        onClick={() => handleDelete(record.id)}
+                        className="text-red-600 hover:text-red-800"
+                      >
+                        Удалить
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))
