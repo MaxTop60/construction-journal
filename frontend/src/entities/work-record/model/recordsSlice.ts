@@ -47,6 +47,14 @@ export const deleteRecord = createAsyncThunk(
   }
 );
 
+export const updateRecord = createAsyncThunk(
+  'records/update',
+  async ({ id, data }: { id: number; data: Partial<WorkRecord> }) => {
+    const response = await api.put(`/records/${id}/`, data);
+    return response.data;
+  }
+);
+
 const recordsSlice = createSlice({
   name: 'records',
   initialState,
@@ -69,7 +77,13 @@ const recordsSlice = createSlice({
       })
       .addCase(deleteRecord.fulfilled, (state, action: PayloadAction<number>) => {
         state.items = state.items.filter(item => item.id !== action.payload);
-      });
+      })
+      .addCase(updateRecord.fulfilled, (state, action: PayloadAction<WorkRecord>) => {
+        const index = state.items.findIndex(item => item.id === action.payload.id);
+        if (index !== -1) {
+          state.items[index] = action.payload;
+        }
+      })
   },
 });
 
