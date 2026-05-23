@@ -11,7 +11,7 @@ interface WorkRecordTableProps {
 export const WorkRecordTable: React.FC<WorkRecordTableProps> = ({ records, onEdit }) => {
   const dispatch = useAppDispatch();
   const [filterDate, setFilterDate] = useState('');
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc'); // 'desc' - новые сверху
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
 
   const handleDelete = async (id: number) => {
     if (window.confirm('Удалить эту запись?')) {
